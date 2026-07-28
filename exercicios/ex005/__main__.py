@@ -1,5 +1,5 @@
 from rich import inspect
-from classes_ex005 import *
+from classes import *
 
 def main():
     al1 = Aluno('Aluno 1', 15, 'Infomatica', 'T67')
