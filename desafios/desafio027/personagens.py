@@ -18,7 +18,7 @@ class Personagem(ABC):
 
     def receber_dano(self, dano):
         dano_recebido = randint(1, dano)
-        print(f"[blue]{self.nome}[/] recebeu [red]dano de {dano_recebido}[/]")
+        print(f"[blue]{self.nome}[/] recebeu [red]dano de {dano_recebido}[/]"),
         self.vida -= dano_recebido
         if self.vida > 0:
             print(f"[blue]{self.nome}[/] tem [green]{self.vida} de vida[/] sobrando")
