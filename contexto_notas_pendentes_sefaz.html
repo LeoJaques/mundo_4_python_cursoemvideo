@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contexto das Notas Fiscais Pendentes — SEFAZ-AM (Nov/2026)</title>
+  <style>
+    :root {
+      --navy-900: #0F2942;
+      --navy-800: #1B3B5A;
+      --amber-600: #D97706;
+      --amber-500: #E67E22;
+      --amber-100: #FEF3C7;
+      --amber-800: #92400E;
+      --bg-page: #F4F6F9;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --red-100: #FEE2E2;
+      --red-800: #991B1B;
+      --blue-100: #DBEAFE;
+      --blue-800: #1E40AF;
+      --purple-100: #F3E8FF;
+      --purple-800: #6B21A8;
+      --green-100: #DCFCE7;
+      --green-800: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 22px 26px;
+      border-bottom: 4px solid var(--amber-500);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.1);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    /* Card de Resumo */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber-600);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .summary-text {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-top: 2px;
+    }
+
+    /* Blocos por Fornecedor */
+    .suppliers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .supplier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      break-inside: avoid;
+    }
+
+    .supplier-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .supplier-head h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .supplier-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .supplier-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subtotal-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-notstarted {
+      background: var(--amber-100);
+      color: var(--amber-800);
+    }
+
+    .badge-pending {
+      background: var(--red-100);
+      color: var(--red-800);
+    }
+
+    .badge-sefaz {
+      background: var(--blue-100);
+      color: var(--blue-800);
+      font-size: 10px;
+      padding: 2px 6px;
+      margin-left: 4px;
+    }
+
+    .badge-same {
+      background: var(--purple-100);
+      color: var(--purple-800);
+      font-size: 10px;
+      padding: 2px 6px;
+      margin-left: 4px;
+    }
+
+    .supplier-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prose {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* Mini-tabela por fornecedor */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 780px;
+    }
+
+    thead th {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-extra {
+      background-color: #FAF5FF;
+    }
+
+    .nf-num {
+      font-weight: 700;
+      color: var(--navy-900);
+      white-space: nowrap;
+    }
+
+    .nf-serie {
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mono {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      color: #334155;
+    }
+
+    .chave-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy-800);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-color: var(--navy-900);
+    }
+
+    .copy-btn.copied {
+      background: var(--green-100);
+      color: var(--green-800);
+      border-color: #86EFAC;
+    }
+
+    .note-foot {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
+    /* Próximo passo */
+    .action-strip {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-800);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    .action-strip strong {
+      color: var(--navy-900);
+    }
+
+    .contacts-line {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contacts-line code {
+      background: #E2E8F0;
+      color: var(--navy-900);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11.5px;
+      display: inline-block;
+      margin: 2px 4px 0 0;
+    }
+
+    /* Rodapé */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+      .header, .summary-card, .supplier-head, .supplier-body {
+        padding: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+
+      .copy-btn {
+        display: none !important;
+      }
+
+      .header {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .summary-card, .supplier-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 10.5px;
+      }
+
+      .mono {
+        font-size: 9.5px;
+        word-break: break-all;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="brand-tag">Âmbar Energia Amazonas S.A. &bull; Regulação</div>
+      <h1>Contexto das Notas Fiscais Pendentes — SEFAZ-AM (Nov/2026)</h1>
+      <p class="header-sub">
+        Ref.: Relatório DT-e SEFAZ (EFD 202611) &bull; Solicitação de 27/11/2026
+      </p>
+    </header>
+
+    <!-- RESUMO -->
+    <section class="summary-card" aria-label="Resumo Geral">
+      <p class="summary-text">
+        Verificamos as 7 notas fiscais pendentes no relatório da SEFAZ (total de <strong>R$ 9.338.257,38</strong>) e confirmamos que <strong>nenhuma delas deve ser escriturada manualmente</strong>, pois todas precisam ser anuladas pelos fornecedores. Além delas, identificamos mais 1 nota da Arizona 1 (<strong>NF 2370</strong>, R$ 1.057.290,25) na mesma situação.
+      </p>
+      <div class="metrics-row">
+        <div class="metric-item">
+          <div class="metric-label">Relatório SEFAZ (7 NFs)</div>
+          <div class="metric-value">R$ 9.338.257,38</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Outra NF na mesma situação (Arizona 1)</div>
+          <div class="metric-value">R$ 1.057.290,25</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Total (8 NFs)</div>
+          <div class="metric-value">R$ 10.395.547,63</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORNECEDORES -->
+    <main class="suppliers-stack">
+
+      <!-- 1. ARIZONA 1 -->
+      <article class="supplier-card">
+        <div class="supplier-head">
+          <div>
+            <h2>1. Arizona 1 Energia Renovável S/A (Neoenergia)</h2>
+            <p class="supplier-meta">CNPJ 11.944.524/0002-38 (RN) &bull; Contrato CCEE 52560 / CCEAR 8313 (2º LFA)</p>
+          </div>
+          <div class="supplier-right">
+            <span class="subtotal-pill">2 NFs &bull; R$ 2.108.569,40</span>
+            <span class="badge badge-notstarted">Sem tratativa iniciada</span>
+          </div>
+        </div>
+
+        <div class="supplier-body">
+          <div class="prose">
+            <p>
+              A <strong>NF 2355</strong> (competência 09/2026) foi emitida na mesma situação da Tereos: conforme o RV preliminar no SIGEN, não há valor de Receita de Venda previsto para o mês (Receita de Venda zerada e saldo preliminar negativo de <code>-R$ 2.173.657,28</code> por reapuração).
+            </p>
+            <p>
+              Identificamos também a <strong>NF 2370</strong> (competência 10/2026) desse mesmo fornecedor na mesma situação (Receita de Venda zerada e saldo preliminar negativo de <code>-R$ 1.345.495,76</code>). Ambas foram emitidas com CFOP 6251 e destaque de ICMS-ST.
+            </p>
+            <p>
+              Ainda não iniciamos tratativas com o fornecedor. Precisamos alinhar a orientação fiscal (nos mesmos moldes da Tereos) para solicitar a anulação das duas notas.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NF (Série)</th>
+                  <th>Comp.</th>
+                  <th>Emissão</th>
+                  <th>Desembaraço</th>
+                  <th class="num">Valor Total</th>
+                  <th>ICMS-ST / CFOP</th>
+                  <th>Chave de Acesso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nf-num">2355 <span class="nf-serie">(Sér. 1)</span><span class="badge badge-sefaz">SEFAZ</span></td>
+                  <td>09/2026</td>
+                  <td>21/09/2026</td>
+                  <td>26/09/2026</td>
+                  <td class="num"><strong>R$ 1.051.279,15</strong></td>
+                  <td>ICMS-ST R$ 180.332,96 &bull; CFOP 6251</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">24260911944524000238550010000023551297799669</span>
+                      <button type="button" class="copy-btn" data-key="24260911944524000238550010000023551297799669">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="row-extra">
+                  <td class="nf-num">2370 <span class="nf-serie">(Sér. 1)</span><span class="badge badge-same">Mesma situação</span></td>
+                  <td>10/2026</td>
+                  <td>20/10/2026</td>
+                  <td>—</td>
+                  <td class="num"><strong>R$ 1.057.290,25</strong></td>
+                  <td>ICMS-ST R$ 186.344,06 &bull; CFOP 6251</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">24261011944524000238550010000023701681089601</span>
+                      <button type="button" class="copy-btn" data-key="24261011944524000238550010000023701681089601">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="action-strip">
+            <strong>Próximo passo:</strong> alinhar a orientação fiscal nos mesmos moldes da Tereos para iniciarmos a cobrança de anulação das NFs <strong>2355</strong> e <strong>2370</strong> junto à Neoenergia.
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. TEREOS / GUARANI -->
+      <article class="supplier-card">
+        <div class="supplier-head">
+          <div>
+            <h2>2. Tereos Açúcar e Energia Brasil S.A. (Guarani S.A.)</h2>
+            <p class="supplier-meta">CNPJ 47.080.619/0033-02 (SP) &bull; UTE Mandu (2º LFA) &bull; Contrato 52755</p>
+          </div>
+          <div class="supplier-right">
+            <span class="subtotal-pill">4 NFs &bull; R$ 7.330.659,55</span>
+            <span class="badge badge-pending">Sem retorno desde 05/08/2026</span>
+          </div>
+        </div>
+
+        <div class="supplier-body">
+          <div class="prose">
+            <p>
+              As 4 notas (competências jan a abr/2026) foram emitidas em 16/07/2026 exclusivamente para encontro de contas interno / registro do ressarcimento anual, sem pagamento.
+            </p>
+            <p>
+              Em 04/08/2026, o Rodolfo orientou que não poderíamos receber nem escriturar essas notas, pois a emissão com NCM 2716.00.00 e CFOP 6251 gerou cobrança automática de ICMS-ST (código 1380) no GDD da SEFAZ-AM (R$ 1.181.207,48 citado no e-mail; R$ 1.815.698,02 no extrato do GDD anexado). A orientação foi para o fornecedor emitir nota de entrada de devolução/anulação própria e avaliar eventual reemissão com CFOP 6.949 e quantidade 1.
+            </p>
+            <p>
+              Em 05/08/2026, a Thayane encaminhou essas orientações ao fornecedor, mas não tivemos retorno até o momento, e as notas foram desembaraçadas em 15/09/2026. No reforço por e-mail, vale listar expressamente os 4 números de NF (<strong>249833</strong>, <strong>249847</strong>, <strong>249869</strong> e <strong>249887</strong>), já que o texto anterior citou apenas março e abril embora o parecer anexado cubra todas.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NF (Série)</th>
+                  <th>Comp.</th>
+                  <th>Emissão</th>
+                  <th>Desembaraço</th>
+                  <th class="num">Valor Total</th>
+                  <th>ICMS-ST / CFOP</th>
+                  <th>Chave de Acesso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nf-num">249833 <span class="nf-serie">(Sér. 1)</span></td>
+                  <td>01/2026</td>
+                  <td>16/07/2026</td>
+                  <td>15/09/2026</td>
+                  <td class="num"><strong>R$ 2.096.681,79</strong></td>
+                  <td>CFOP 6251 &bull; ICMS-ST GDD*</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">35260747080619003302550010002498331197838168</span>
+                      <button type="button" class="copy-btn" data-key="35260747080619003302550010002498331197838168">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nf-num">249847 <span class="nf-serie">(Sér. 1)</span></td>
+                  <td>02/2026</td>
+                  <td>16/07/2026</td>
+                  <td>15/09/2026</td>
+                  <td class="num"><strong>R$ 1.893.777,10</strong></td>
+                  <td>CFOP 6251 &bull; ICMS-ST GDD*</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">35260747080619003302550010002498471222267284</span>
+                      <button type="button" class="copy-btn" data-key="35260747080619003302550010002498471222267284">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nf-num">249869 <span class="nf-serie">(Sér. 1)</span></td>
+                  <td>03/2026</td>
+                  <td>16/07/2026</td>
+                  <td>15/09/2026</td>
+                  <td class="num"><strong>R$ 2.096.681,79</strong></td>
+                  <td>CFOP 6251 &bull; ICMS-ST GDD*</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">35260747080619003302550010002498691378400523</span>
+                      <button type="button" class="copy-btn" data-key="35260747080619003302550010002498691378400523">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nf-num">249887 <span class="nf-serie">(Sér. 1)</span></td>
+                  <td>04/2026</td>
+                  <td>16/07/2026</td>
+                  <td>15/09/2026</td>
+                  <td class="num"><strong>R$ 1.243.518,87</strong></td>
+                  <td>CFOP 6251 &bull; ICMS-ST GDD*</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">35260747080619003302550010002498871436112155</span>
+                      <button type="button" class="copy-btn" data-key="35260747080619003302550010002498871436112155">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-foot">* Sem destaque de ICMS-ST no XML, porém a combinação NCM 2716.00.00 + origem SP + CFOP 6251 gerou cobrança automática de ICMS-ST (código 1380) no GDD da SEFAZ-AM.</p>
+
+          <div class="action-strip">
+            <strong>Apoio necessário:</strong> reforçar no e-mail pendente com a Tereos a urgência da emissão das notas de anulação.
+            <div class="contacts-line">
+              Contatos no e-mail pendente:
+              <code>maria.centola@tereos.com</code>
+              <code>samuel.oliveira@tereos.com</code>
+              <code>kayque.santos@tereos.com</code>
+              <code>joao.silva14@tereos.com</code>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. SPE BOA VISTA 2 -->
+      <article class="supplier-card">
+        <div class="supplier-head">
+          <div>
+            <h2>3. SPE Boa Vista 2 Energia Ltda / S.A. (G043 - CPFL)</h2>
+            <p class="supplier-meta">CNPJ 09.551.294/0002-03 (MG) &bull; Contrato CCEAR 26724/2015</p>
+          </div>
+          <div class="supplier-right">
+            <span class="subtotal-pill">2 NFs indevidas &bull; R$ 956.318,68 (NF válida: 2466)</span>
+            <span class="badge badge-pending">Sem retorno desde 19/10/2026</span>
+          </div>
+        </div>
+
+        <div class="supplier-body">
+          <div class="prose">
+            <p>
+              Referente ao faturamento de agosto/2026, o fornecedor emitiu 3 notas fiscais válidas na SEFAZ (<strong>2437</strong>, <strong>2465</strong> e <strong>2466</strong>) por erro sistêmico.
+            </p>
+            <p>
+              Em 14/09/2026 questionamos qual nota deveria ser considerada e solicitamos a anulação das demais. Em 16/09/2026, a Paola (CPFL) confirmou que apenas a <strong>NF 2466</strong> deve ser considerada para pagamento e informou que as demais seriam canceladas.
+            </p>
+            <p>
+              As NFs <strong>2437</strong> e <strong>2465</strong> foram desembaraçadas em 28/09/2026 sem que o cancelamento fosse feito. Em 19/10/2026 cobramos novamente as notas de anulação ou uma previsão, ainda sem retorno.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NF (Série)</th>
+                  <th>Comp.</th>
+                  <th>Emissão</th>
+                  <th>Desembaraço</th>
+                  <th class="num">Valor Total</th>
+                  <th>ICMS-ST / CFOP</th>
+                  <th>Chave de Acesso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nf-num">2437 <span class="nf-serie">(Sér. 0)</span></td>
+                  <td>08/2026</td>
+                  <td>18/08/2026</td>
+                  <td>28/09/2026</td>
+                  <td class="num"><strong>R$ 445.174,78</strong></td>
+                  <td>Sem ICMS-ST &bull; CFOP 6251</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">31260809551294000203550000000024371369510803</span>
+                      <button type="button" class="copy-btn" data-key="31260809551294000203550000000024371369510803">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nf-num">2465 <span class="nf-serie">(Sér. 0)</span></td>
+                  <td>08/2026</td>
+                  <td>20/08/2026</td>
+                  <td>28/09/2026</td>
+                  <td class="num"><strong>R$ 511.143,90</strong></td>
+                  <td>ICMS-ST R$ 65.969,12 &bull; CFOP 6251</td>
+                  <td>
+                    <div class="chave-cell">
+                      <span class="mono">31260809551294000203550000000024651008707886</span>
+                      <button type="button" class="copy-btn" data-key="31260809551294000203550000000024651008707886">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="action-strip">
+            <strong>Apoio necessário:</strong> reforçar no e-mail pendente com a CPFL a urgência da emissão das notas de anulação das NFs <strong>2437</strong> e <strong>2465</strong>.
+            <div class="contacts-line">
+              Contatos no e-mail pendente:
+              <code>PCristinaLeite@cpfl.com.br</code>
+              <code>gabrielc.silva@cpfl.com.br</code>
+              <code>pedro.rosa@cpfl.com.br</code>
+              <code>gabryelle.pereira@cpfl.com.br</code>
+              <code>inadimplenciaml@cpfl.com.br</code>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="footer">
+      Âmbar Energia Amazonas S.A. &bull; Regulação &bull; 01/12/2026
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-key');
+          var onSuccess = function () {
+            var original = btn.textContent;
+            btn.textContent = 'Copiada!';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1500);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(key).then(onSuccess).catch(function () { });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = key;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              onSuccess();
+            } catch (e) { }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
